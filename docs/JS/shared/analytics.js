@@ -1,10 +1,10 @@
 /*
- * Medición opcional y respetuosa con la privacidad.
- * Sustituye el valor vacío por el ID G-... de la propiedad GA4 cuando esté disponible.
+ * Medición GA4 respetuosa con la privacidad.
+ * El ID corresponde al flujo web proporcionado por el propietario del sitio.
  * No se envían respuestas de cuestionarios, diagnósticos ni datos personales.
  */
 (() => {
-  const measurementId = "";
+  const measurementId = "G-PTW3PWR4VN";
   if (!/^G-[A-Z0-9]+$/i.test(measurementId)) return;
 
   window.dataLayer = window.dataLayer || [];

@@ -1,5 +1,5 @@
-# Configuración pendiente de Google Analytics 4
+# Google Analytics 4
 
-La integración está preparada en `JS/shared/analytics.js`, pero permanece desactivada hasta introducir el ID de medición real con formato `G-XXXXXXXXXX`. No se debe publicar un ID inventado.
+La propiedad GA4 del sitio está configurada con el ID de medición `G-PTW3PWR4VN`. La etiqueta se carga desde `docs/JS/shared/analytics.js` y registra páginas vistas y el evento general `begin_questionnaire` cuando una persona inicia un cuestionario. No se envían respuestas, diagnósticos ni datos clínicos.
 
-Cuando se disponga del ID, reemplazar únicamente `const measurementId = "";` por el valor real, actualizar la política de privacidad con la fecha de activación y comprobar el flujo en tiempo real de Google Analytics.
+Después de la publicación, comprueba los datos en **Google Analytics → Informes → Tiempo real**. La primera visita puede tardar unos minutos en aparecer.
