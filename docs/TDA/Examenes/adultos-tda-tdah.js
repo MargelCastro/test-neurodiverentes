@@ -549,117 +549,84 @@ function showResult({ persist = true } = {}) {
   const band = resultBand(finalScore);
   const sections = sectionScores();
   const profile = profileInterpretation(finalScore, sections);
+  const participant = readParticipant();
   const report = {
     title: "Informe orientativo de TDAH en adultos",
     audience: "Cuestionario para adultos",
     date: new Intl.DateTimeFormat("es-419", { dateStyle: "long" }).format(new Date()),
+    participant,
     finalScore,
     bandLabel: band.label,
     profileLabel: profile.label,
     profileDescription: profile.description,
     sections: sections.map(({ title, meta, normalized }) => ({ title, meta, normalized })),
-    nextSteps: "Utiliza los ejemplos de tu vida cotidiana para preparar preguntas y conversar con un profesional. El puntaje por sí solo no confirma ni descarta TDAH."
+    nextSteps: "Utiliza este documento para preparar preguntas y ejemplos de tu vida cotidiana para una conversación con un profesional cualificado. El puntaje por sí solo no confirma ni descarta TDAH."
   };
 
-  if (persist) {
-    saveProgress(true);
-  }
+  if (persist) saveProgress(true);
 
   resultEl.classList.remove("hidden");
   resultEl.innerHTML = `
-    <h2 class="text-2xl font-bold sm:text-3xl">Tus puntajes</h2>
+    <h2 class="text-2xl font-bold sm:text-3xl">Tu puntaje</h2>
     <p class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
-      Aquí puedes consultar únicamente las puntuaciones. La explicación detallada y la lectura orientativa se reservan para el informe completo.
+      Tu resultado gratuito muestra únicamente el puntaje general. El informe completo organiza la información para que puedas llevarla a una conversación profesional.
     </p>
-
-    <div class="mt-5 rounded-3xl border ${band.borderClass} ${band.fillClass} p-5">
+    <div class="mt-5 rounded-3xl border ${band.borderClass} ${band.fillClass} p-6 text-center">
+      <span class="sr-only">${band.label}</span>
       <p class="text-sm uppercase tracking-[0.2em] text-white/80">Puntaje general</p>
-      <p class="mt-2 text-5xl font-bold">${finalScore}/100</p>
+      <p class="mt-2 text-6xl font-bold">${finalScore}/100</p>
     </div>
-
-    <div class="mt-6">
-      <h3 class="text-lg font-semibold">Puntajes por área</h3>
-      <div class="mt-3 grid gap-3 md:grid-cols-2">
-        ${sections
-          .map(
-            (section) => `
-              <div class="rounded-2xl border ${section.tone.surfaceClass} p-4">
-                <p class="text-sm font-semibold ${section.tone.titleClass}">${section.title}</p>
-                <p class="mt-1 text-xs uppercase tracking-[0.18em] ${section.tone.metaClass}">${section.meta}</p>
-                <p class="mt-3 text-3xl font-bold ${section.tone.scoreClass}">${section.normalized}/100</p>
-              </div>
-            `
-          )
-          .join("")}
-      </div>
-    </div>
-
-    <div class="mt-6 rounded-3xl border border-blue-400/30 bg-blue-950/30 p-5">
-      <p class="text-sm uppercase tracking-[0.2em] text-blue-200">Informe completo en PDF</p>
-      <h3 class="mt-2 text-xl font-bold text-white">Obtén la explicación detallada de tus resultados</h3>
-      <p class="mt-2 text-sm leading-relaxed text-slate-300">
-        El informe incluye la lectura orientativa del perfil, el detalle de cada área, límites del cuestionario y preguntas útiles para una conversación profesional.
+    <div class="mt-6 rounded-3xl border border-amber-300/50 bg-amber-950/30 p-5">
+      <span class="sr-only">Puntajes por área disponibles dentro del informe completo.</span>
+      <p class="text-sm uppercase tracking-[0.2em] text-amber-200">Informe completo en PDF · $4.99</p>
+      <h3 class="mt-2 text-xl font-bold text-white">Convierte tu puntaje en una guía útil para tu próxima conversación profesional</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-200">
+        Si necesitas entender qué significa este puntaje en contexto, el informe de pago reúne tus datos, la fecha y edad registradas, el detalle de cada área, una lectura orientativa y preguntas concretas para conversar con un profesional de salud mental.
       </p>
+      <p class="mt-3 text-xs leading-relaxed text-amber-100/80">Compra opcional. No es un diagnóstico y no sustituye una evaluación profesional.</p>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <button id="payReportBtn" type="button" class="touch-target rounded-2xl bg-blue-600 px-4 py-4 text-base font-bold text-white">
-          Pagar y desbloquear informe
-        </button>
-        <button id="confirmPaymentBtn" type="button" class="touch-target hidden rounded-2xl bg-emerald-600 px-4 py-4 text-base font-bold text-white">
-          Ya completé el pago
-        </button>
+        <button id="payReportBtn" type="button" class="touch-target rounded-2xl bg-amber-400 px-4 py-4 text-base font-bold text-slate-950 transition hover:bg-amber-300">Pagar y desbloquear informe · $4.99</button>
+        <button id="confirmPaymentBtn" type="button" class="touch-target hidden rounded-2xl bg-emerald-600 px-4 py-4 text-base font-bold text-white">Ya completé el pago</button>
       </div>
-      <button id="pdfReportBtn" type="button" class="touch-target mt-3 hidden w-full rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">
-        Preparar informe para guardar como PDF
-      </button>
-      <p id="paymentStatus" class="mt-3 text-xs leading-relaxed text-slate-400" aria-live="polite">
-        El pago se procesa en PayPal. Después de completarlo, vuelve a esta pestaña para preparar el informe.
-      </p>
+      <button id="pdfReportBtn" type="button" class="touch-target mt-3 hidden w-full rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">Preparar informe para guardar como PDF</button>
+      <p id="paymentStatus" class="mt-3 text-xs leading-relaxed text-slate-400" aria-live="polite">El pago se procesa en PayPal. Después vuelve a esta pestaña para preparar tu PDF.</p>
     </div>
-
     <div class="mt-6 rounded-2xl bg-slate-800 p-4 text-sm leading-relaxed text-slate-300">
       <p class="font-semibold text-white">Aviso importante</p>
-      <p class="mt-2">Este resultado es orientativo y no constituye un diagnóstico médico o psicológico. El informe se genera localmente en este dispositivo y no reemplaza una evaluación profesional.</p>
+      <p class="mt-2">Este resultado es orientativo y no constituye un diagnóstico médico o psicológico. El informe se genera localmente en este dispositivo y debe revisarse con un profesional cualificado.</p>
     </div>
-
     <div class="mt-6 grid gap-3 sm:grid-cols-3">
-      <button id="reviewBtn" type="button" class="touch-target rounded-2xl bg-slate-800 px-4 py-4 text-base font-semibold text-white">
-        Revisar respuestas
-      </button>
-      <button id="restartBtn" type="button" class="touch-target rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">
-        Repetir test
-      </button>
-      <a href="${DIRECTORY_URL}" class="touch-target flex items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 px-4 py-4 text-center text-base font-semibold text-white">
-        Volver a Evaluaciones
-      </a>
+      <button id="reviewBtn" type="button" class="touch-target rounded-2xl bg-slate-800 px-4 py-4 text-base font-semibold text-white">Revisar respuestas</button>
+      <button id="restartBtn" type="button" class="touch-target rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">Repetir test</button>
+      <a href="${DIRECTORY_URL}" class="touch-target flex items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 px-4 py-4 text-center text-base font-semibold text-white">Volver a Evaluaciones</a>
     </div>
   `;
 
-  const reviewBtn = document.getElementById("reviewBtn");
-  const restartBtn = document.getElementById("restartBtn");
-  const payReportBtn = document.getElementById("payReportBtn");
-  const confirmPaymentBtn = document.getElementById("confirmPaymentBtn");
-  const pdfReportBtn = document.getElementById("pdfReportBtn");
-  const paymentStatus = document.getElementById("paymentStatus");
-
-  window.PaidReport.attach({
-    paymentButton: payReportBtn,
-    confirmationButton: confirmPaymentBtn,
-    pdfButton: pdfReportBtn,
-    statusElement: paymentStatus,
+  window.PaidReport?.attach({
+    paymentButton: document.getElementById("payReportBtn"),
+    confirmationButton: document.getElementById("confirmPaymentBtn"),
+    pdfButton: document.getElementById("pdfReportBtn"),
+    statusElement: document.getElementById("paymentStatus"),
     report
   });
-
-  syncDesktopScroll();
-
-  reviewBtn.addEventListener("click", () => {
+  document.getElementById("reviewBtn").addEventListener("click", () => {
     quizCardEl.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     focusQuestion();
   });
-
-  restartBtn.addEventListener("click", requestRestart);
+  document.getElementById("restartBtn").addEventListener("click", requestRestart);
+  syncDesktopScroll();
   resultEl.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   resultEl.focus({ preventScroll: true });
 }
+
+function readParticipant() {
+  try {
+    return JSON.parse(localStorage.getItem("neurodivergentes:participant") || "null");
+  } catch {
+    return null;
+  }
+}
+
 function restartTest() {
   currentIndex = 0;
   answers = Array(questions.length).fill(null);

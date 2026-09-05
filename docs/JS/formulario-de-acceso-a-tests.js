@@ -202,6 +202,16 @@ function handleSubmit(event) {
     return;
   }
 
+  const participant = {
+    name: nameInput.value.trim(),
+    gender: genderSelect.value,
+    birthDate: state.birthDate.toISOString(),
+    age: state.age,
+    audience: state.isAdult ? "adulto" : "infantil",
+    testName,
+    capturedAt: new Date().toISOString()
+  };
+  localStorage.setItem("neurodivergentes:participant", JSON.stringify(participant));
   window.location.assign(state.isAdult ? adultPath : childPath);
 }
 
