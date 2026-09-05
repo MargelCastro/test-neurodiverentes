@@ -40,7 +40,8 @@ for (const quiz of quizCases) {
     const result = runtime.document.getElementById("result");
     assert.ok(!result.classList.contains("hidden"));
     assert.match(result.innerHTML, />0\/100</);
-    assert.match(result.innerHTML, /Indicadores bajos/i);
+    assert.match(result.innerHTML, /Pagar y desbloquear informe/i);
+    assert.match(result.innerHTML, /Preparar informe para guardar como PDF/i);
     assert.equal(
       runtime.consoleMessages.filter(([level]) => level === "error").length,
       0
@@ -54,7 +55,8 @@ for (const quiz of quizCases) {
     const result = runtime.document.getElementById("result");
     assert.ok(!result.classList.contains("hidden"));
     assert.match(result.innerHTML, />100\/100</);
-    assert.match(result.innerHTML, /Indicadores muy elevados relacionados con TDAH/i);
+    assert.match(result.innerHTML, /Pagar y desbloquear informe/i);
+    assert.match(result.innerHTML, /Puntajes por área/i);
 
     const saved = JSON.parse(runtime.localStorage.getItem(quiz.storageKey));
     assert.equal(saved.completed, true);

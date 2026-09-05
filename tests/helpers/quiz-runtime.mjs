@@ -295,6 +295,7 @@ export function createQuizRuntime({
     SiteNavigation: null,
     TestAccessibility: null,
     TestStorage: null,
+    PaidReport: null,
     confirm: () => true,
     localStorage,
     location: { href: "" },
@@ -328,6 +329,9 @@ export function createQuizRuntime({
   });
   vm.runInContext(read("JS/shared/test-storage.js"), context, {
     filename: "test-storage.js"
+  });
+  vm.runInContext(read("JS/shared/paid-report.js"), context, {
+    filename: "paid-report.js"
   });
   vm.runInContext(read(scriptPath), context, {
     filename: path.basename(scriptPath)

@@ -549,6 +549,17 @@ function showResult({ persist = true } = {}) {
   const band = resultBand(finalScore);
   const sections = sectionScores();
   const profile = profileInterpretation(finalScore, sections);
+  const report = {
+    title: "Informe orientativo de TDAH en adultos",
+    audience: "Cuestionario para adultos",
+    date: new Intl.DateTimeFormat("es-419", { dateStyle: "long" }).format(new Date()),
+    finalScore,
+    bandLabel: band.label,
+    profileLabel: profile.label,
+    profileDescription: profile.description,
+    sections: sections.map(({ title, meta, normalized }) => ({ title, meta, normalized })),
+    nextSteps: "Utiliza los ejemplos de tu vida cotidiana para preparar preguntas y conversar con un profesional. El puntaje por sí solo no confirma ni descarta TDAH."
+  };
 
   if (persist) {
     saveProgress(true);
@@ -556,84 +567,25 @@ function showResult({ persist = true } = {}) {
 
   resultEl.classList.remove("hidden");
   resultEl.innerHTML = `
-    <h2 class="text-2xl font-bold sm:text-3xl">Resultado</h2>
+    <h2 class="text-2xl font-bold sm:text-3xl">Tus puntajes</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+      Aquí puedes consultar únicamente las puntuaciones. La explicación detallada y la lectura orientativa se reservan para el informe completo.
+    </p>
 
     <div class="mt-5 rounded-3xl border ${band.borderClass} ${band.fillClass} p-5">
-      <p class="text-sm uppercase tracking-[0.2em] text-white/80">Puntaje final</p>
+      <p class="text-sm uppercase tracking-[0.2em] text-white/80">Puntaje general</p>
       <p class="mt-2 text-5xl font-bold">${finalScore}/100</p>
-      <p class="mt-3 text-lg font-semibold">${band.label}</p>
-      <p class="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">${band.description}</p>
-    </div>
-
-    <div class="mt-4 rounded-3xl border ${profile.tone.surfaceClass} p-5">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p class="text-sm uppercase tracking-[0.2em] ${profile.tone.metaClass}">Perfil orientativo</p>
-          <p class="mt-2 text-xl font-bold ${profile.tone.titleClass}">${profile.label}</p>
-        </div>
-        <span class="rounded-full border px-3 py-1 text-xs font-semibold ${profile.tone.chipClass}">
-          ${profile.tone.shortLabel}
-        </span>
-      </div>
-      <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">${profile.description}</p>
-      <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div class="rounded-2xl bg-slate-950/25 p-3">
-          <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Atención</p>
-          <p class="mt-2 text-2xl font-bold ${sections[0].tone.scoreClass}">${profile.metrics.attention}/100</p>
-        </div>
-        <div class="rounded-2xl bg-slate-950/25 p-3">
-          <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Hiperactividad</p>
-          <p class="mt-2 text-2xl font-bold ${sections[1].tone.scoreClass}">${profile.metrics.hyperactivity}/100</p>
-        </div>
-        <div class="rounded-2xl bg-slate-950/25 p-3">
-          <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Infancia</p>
-          <p class="mt-2 text-2xl font-bold ${sections[3].tone.scoreClass}">${profile.metrics.childhood}/100</p>
-        </div>
-        <div class="rounded-2xl bg-slate-950/25 p-3">
-          <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Entornos</p>
-          <p class="mt-2 text-2xl font-bold ${sections[4].tone.scoreClass}">${profile.metrics.contexts}/100</p>
-        </div>
-      </div>
     </div>
 
     <div class="mt-6">
-      <h3 class="text-lg font-semibold">Escala de colores</h3>
-      <div class="mt-3 overflow-hidden rounded-2xl border border-slate-800">
-        <div class="grid grid-cols-[auto,1fr] items-center gap-3 border-b border-slate-800 bg-slate-800/60 px-4 py-3">
-          <span class="h-4 w-4 rounded-full bg-emerald-500"></span>
-          <p class="text-sm text-slate-200">0 a 35 puntos: indicadores bajos</p>
-        </div>
-        <div class="grid grid-cols-[auto,1fr] items-center gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3">
-          <span class="h-4 w-4 rounded-full bg-amber-400"></span>
-          <p class="text-sm text-slate-200">36 a 45 puntos: indicadores levemente elevados</p>
-        </div>
-        <div class="grid grid-cols-[auto,1fr] items-center gap-3 border-b border-slate-800 bg-slate-800/60 px-4 py-3">
-          <span class="h-4 w-4 rounded-full bg-orange-500"></span>
-          <p class="text-sm text-slate-200">46 a 60 puntos: indicadores elevados relacionados con TDAH</p>
-        </div>
-        <div class="grid grid-cols-[auto,1fr] items-center gap-3 bg-slate-900 px-4 py-3">
-          <span class="h-4 w-4 rounded-full bg-red-500"></span>
-          <p class="text-sm text-slate-200">61 a 100 puntos: indicadores muy elevados relacionados con TDAH</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-6">
-      <h3 class="text-lg font-semibold">Resumen por áreas</h3>
+      <h3 class="text-lg font-semibold">Puntajes por área</h3>
       <div class="mt-3 grid gap-3 md:grid-cols-2">
         ${sections
           .map(
             (section) => `
               <div class="rounded-2xl border ${section.tone.surfaceClass} p-4">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p class="text-sm font-semibold ${section.tone.titleClass}">${section.title}</p>
-                    <p class="mt-1 text-xs uppercase tracking-[0.18em] ${section.tone.metaClass}">${section.meta}</p>
-                  </div>
-                  <span class="rounded-full border px-3 py-1 text-xs font-semibold ${section.tone.chipClass}">
-                    ${section.tone.shortLabel}
-                  </span>
-                </div>
+                <p class="text-sm font-semibold ${section.tone.titleClass}">${section.title}</p>
+                <p class="mt-1 text-xs uppercase tracking-[0.18em] ${section.tone.metaClass}">${section.meta}</p>
                 <p class="mt-3 text-3xl font-bold ${section.tone.scoreClass}">${section.normalized}/100</p>
               </div>
             `
@@ -642,25 +594,31 @@ function showResult({ persist = true } = {}) {
       </div>
     </div>
 
+    <div class="mt-6 rounded-3xl border border-blue-400/30 bg-blue-950/30 p-5">
+      <p class="text-sm uppercase tracking-[0.2em] text-blue-200">Informe completo en PDF</p>
+      <h3 class="mt-2 text-xl font-bold text-white">Obtén la explicación detallada de tus resultados</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        El informe incluye la lectura orientativa del perfil, el detalle de cada área, límites del cuestionario y preguntas útiles para una conversación profesional.
+      </p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <button id="payReportBtn" type="button" class="touch-target rounded-2xl bg-blue-600 px-4 py-4 text-base font-bold text-white">
+          Pagar y desbloquear informe
+        </button>
+        <button id="confirmPaymentBtn" type="button" class="touch-target hidden rounded-2xl bg-emerald-600 px-4 py-4 text-base font-bold text-white">
+          Ya completé el pago
+        </button>
+      </div>
+      <button id="pdfReportBtn" type="button" class="touch-target mt-3 hidden w-full rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">
+        Preparar informe para guardar como PDF
+      </button>
+      <p id="paymentStatus" class="mt-3 text-xs leading-relaxed text-slate-400" aria-live="polite">
+        El pago se procesa en PayPal. Después de completarlo, vuelve a esta pestaña para preparar el informe.
+      </p>
+    </div>
+
     <div class="mt-6 rounded-2xl bg-slate-800 p-4 text-sm leading-relaxed text-slate-300">
-      <p class="font-semibold text-white">Una orientación inicial para buscar claridad profesional</p>
-      <p class="mt-2">
-        Este resultado funciona como una evaluación de cribado que puede ayudarte a decidir si conviene iniciar un
-        proceso diagnóstico profesional. Se basa en indicadores de inatención, hiperactividad e impulsividad descritos
-        en fuentes clínicas y sanitarias de referencia sobre TDAH.
-      </p>
-      <p class="mt-2">
-        Si estos indicadores afectan tus estudios, trabajo, relaciones o vida diaria, buscar ayuda es un paso razonable
-        y útil. Un profesional podrá valorar tu historia desde la infancia, el impacto en distintos entornos y otras
-        causas que pueden producir síntomas similares, para confirmar o descartar TDAH. Este cuestionario por sí solo
-        no constituye un diagnóstico médico o psicológico.
-      </p>
-      <p class="mt-3 text-xs text-slate-400">
-        Fuentes de referencia:
-        <a class="underline hover:text-white" href="https://www.cdc.gov/adhd/diagnosis/index.html" target="_blank" rel="noreferrer">CDC — Diagnóstico del TDAH</a>
-        ·
-        <a class="underline hover:text-white" href="https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know" target="_blank" rel="noreferrer">NIMH — Información sobre TDAH</a>
-      </p>
+      <p class="font-semibold text-white">Aviso importante</p>
+      <p class="mt-2">Este resultado es orientativo y no constituye un diagnóstico médico o psicológico. El informe se genera localmente en este dispositivo y no reemplaza una evaluación profesional.</p>
     </div>
 
     <div class="mt-6 grid gap-3 sm:grid-cols-3">
@@ -678,6 +636,18 @@ function showResult({ persist = true } = {}) {
 
   const reviewBtn = document.getElementById("reviewBtn");
   const restartBtn = document.getElementById("restartBtn");
+  const payReportBtn = document.getElementById("payReportBtn");
+  const confirmPaymentBtn = document.getElementById("confirmPaymentBtn");
+  const pdfReportBtn = document.getElementById("pdfReportBtn");
+  const paymentStatus = document.getElementById("paymentStatus");
+
+  window.PaidReport.attach({
+    paymentButton: payReportBtn,
+    confirmationButton: confirmPaymentBtn,
+    pdfButton: pdfReportBtn,
+    statusElement: paymentStatus,
+    report
+  });
 
   syncDesktopScroll();
 
@@ -690,7 +660,6 @@ function showResult({ persist = true } = {}) {
   resultEl.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   resultEl.focus({ preventScroll: true });
 }
-
 function restartTest() {
   currentIndex = 0;
   answers = Array(questions.length).fill(null);
