@@ -2,15 +2,15 @@
   --quiz-site-header-height: 4.5rem;
   --nd-font-body: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --nd-font-display: "Fraunces", Georgia, serif;
-  --nd-primary: #2563eb;
-  --nd-primary-hover: #1d4ed8;
-  --nd-primary-soft: rgba(59, 130, 246, 0.12);
-  --nd-focus: #60a5fa;
+  --nd-primary: #18383a;
+  --nd-primary-hover: #285457;
+  --nd-primary-soft: rgba(237, 117, 91, 0.12);
+  --nd-focus: #ed755b;
   --nd-radius-control: 1rem;
   --nd-radius-card: 1.5rem;
   --nd-radius-modal: 2rem;
-  --nd-shadow-card: 0 20px 45px rgba(15, 23, 42, 0.12);
-  --nd-shadow-action: 0 12px 24px rgba(37, 99, 235, 0.22);
+  --nd-shadow-card: 0 20px 45px rgba(24, 56, 58, 0.12);
+  --nd-shadow-action: 0 12px 24px rgba(24, 56, 58, 0.18);
 }
 
 body[data-visual-theme] {
@@ -100,16 +100,16 @@ body[data-visual-theme] :where(button, .button, .button-secondary, .pill-route, 
 }
 
 body[data-visual-theme="light"] {
-  --nd-surface: rgba(255, 255, 255, 0.96);
-  --nd-surface-soft: rgba(248, 250, 252, 0.96);
-  --nd-border: rgba(15, 23, 42, 0.12);
-  --nd-text: #0f172a;
-  --nd-muted: #475569;
+  --nd-surface: rgba(255, 253, 249, 0.96);
+  --nd-surface-soft: rgba(242, 238, 230, 0.96);
+  --nd-border: rgba(24, 56, 58, 0.12);
+  --nd-text: #18383a;
+  --nd-muted: #63706d;
 }
 
 body[data-visual-theme="light"] .site-header {
   border-bottom-color: var(--nd-border);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(248, 245, 239, 0.94);
 }
 
 body[data-visual-theme="light"] :where(.button, .home-index-link:first-child) {

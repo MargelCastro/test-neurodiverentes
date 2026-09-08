@@ -31,9 +31,25 @@ const audienceLabel =
   "";
 pageTitle.textContent = `Antes de comenzar el test de ${testName}${audienceLabel}`;
 
+const analyticsContext = {
+  test_type: testName.toLowerCase() === "tdah" ? "tdah" : "otro",
+  audience: testAudience || "no_especificada",
+  form_name: "access_form",
+  form_version: "2026-09"
+};
+window.pushAnalyticsEvent?.("form_view", analyticsContext);
+
+let formStarted = false;
+const trackFormStart = () => {
+  if (formStarted) return;
+  formStarted = true;
+  window.pushAnalyticsEvent?.("form_start", analyticsContext);
+};
+
 populateDateSelects();
 form.addEventListener("input", updateFormState);
 form.addEventListener("change", updateFormState);
+form.addEventListener("input", trackFormStart, { once: true });
 form.addEventListener("submit", handleSubmit);
 updateFormState();
 
@@ -202,6 +218,14 @@ function handleSubmit(event) {
     return;
   }
 
+  window.pushAnalyticsEvent?.("form_submit_valid", analyticsContext);
+  window.pushAnalyticsEvent?.("begin_questionnaire", {
+    test_type: analyticsContext.test_type,
+    audience: state.isAdult ? "adulto" : "infantil",
+    test_version: "2026-09",
+    cta_location: "access_form"
+  });
+
   const participant = {
     name: nameInput.value.trim(),
     gender: genderSelect.value,
@@ -216,6 +240,10 @@ function handleSubmit(event) {
 }
 
 function showError(message) {
+  window.pushAnalyticsEvent?.("form_validation_error", {
+    ...analyticsContext,
+    error_category: "invalid_form"
+  });
   formError.textContent = message;
   formError.hidden = false;
   formError.focus?.();

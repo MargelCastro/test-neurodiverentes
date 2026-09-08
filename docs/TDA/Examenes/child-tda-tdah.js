@@ -117,6 +117,7 @@ const options = [
 
 const TEST_ID = "tdah-infantil";
 const DIRECTORY_URL = "../../test-psicologicos-gratis.html";
+const quizAnalytics = window.QuizAnalytics?.create({ test_type: "tdah", audience: "infantil" });
 const testStorage = window.TestStorage.create({
   testId: TEST_ID,
   totalQuestions: questions.length,
@@ -518,6 +519,12 @@ function renderQuestion() {
     button.addEventListener("click", () => {
       answers[currentIndex] = option.value;
       saveProgress(false);
+      quizAnalytics?.start();
+      const answeredNow = countAnswered();
+      const progressPercent = Math.round((answeredNow / questions.length) * 100);
+      [25, 50, 75].forEach((milestone) => {
+        if (progressPercent >= milestone) quizAnalytics?.progress(milestone);
+      });
       hideResult();
       renderQuestion();
       optionsEl.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
@@ -586,6 +593,9 @@ function showResult({ persist = true } = {}) {
     nextSteps: "Comparte ejemplos de casa y escuela y utiliza este documento para preparar preguntas para pediatría, psicología u otro profesional cualificado. El resultado no confirma ni descarta TDAH."
   };
   if (persist) saveProgress(true);
+  quizAnalytics?.complete();
+  quizAnalytics?.score();
+  quizAnalytics?.offer();
   resultEl.classList.remove("hidden");
   resultEl.innerHTML = `
     <h2 class="text-2xl font-bold sm:text-3xl">Puntaje del cuestionario</h2>

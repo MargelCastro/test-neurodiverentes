@@ -157,6 +157,7 @@ const options = [
 
 const TEST_ID = "tdah-adultos";
 const DIRECTORY_URL = "../../test-psicologicos-gratis.html";
+const quizAnalytics = window.QuizAnalytics?.create({ test_type: "tdah", audience: "adulto" });
 const testStorage = window.TestStorage.create({
   testId: TEST_ID,
   totalQuestions: questions.length,
@@ -505,6 +506,12 @@ function renderQuestion() {
     button.addEventListener("click", () => {
       answers[currentIndex] = option.value;
       saveProgress(false);
+      quizAnalytics?.start();
+      const answeredNow = countAnswered();
+      const progressPercent = Math.round((answeredNow / questions.length) * 100);
+      [25, 50, 75].forEach((milestone) => {
+        if (progressPercent >= milestone) quizAnalytics?.progress(milestone);
+      });
       hideResult();
       renderQuestion();
       optionsEl.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
@@ -564,6 +571,9 @@ function showResult({ persist = true } = {}) {
   };
 
   if (persist) saveProgress(true);
+  quizAnalytics?.complete();
+  quizAnalytics?.score();
+  quizAnalytics?.offer();
 
   resultEl.classList.remove("hidden");
   resultEl.innerHTML = `
