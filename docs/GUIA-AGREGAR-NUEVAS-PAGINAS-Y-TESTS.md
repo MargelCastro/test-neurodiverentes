@@ -21,7 +21,7 @@ También define los siguientes datos:
 | `audience` | `adultos` | Usa valores consistentes como `adultos`, `ninos` o `adolescentes`. |
 | Ruta principal | `/TDA/Examenes/nuevo-test.html` | Usa una URL descriptiva y permanente. |
 | Número de preguntas | 20 | Debe coincidir con la lógica real del cuestionario. |
-| Precio del informe | `4.99` | El resultado general es gratuito; el PDF detallado es de pago. |
+| Precio del informe | `1` | El resultado general es gratuito; el resultado completo imprimible es de pago. |
 
 El contenido debe presentarse como una **orientación o cribado**, no como diagnóstico. El resultado debe recomendar acudir a un profesional de salud mental cuando corresponda.
 
@@ -161,7 +161,7 @@ Cuando la persona complete el test, muestra el resultado general sin exigir pago
 1. Una explicación clara de que es orientativo.
 2. Una recomendación para consultar a un profesional cuando sea necesario.
 3. Una explicación de qué contiene el informe detallado.
-4. El precio visible de **4.99 USD**.
+4. El precio visible de **1 USD**.
 5. El botón para continuar al checkout.
 
 Registra la visualización del resultado una sola vez:
@@ -178,11 +178,11 @@ No envíes a Analytics las respuestas, la puntuación, la interpretación clíni
 
 ## 8. Instrumentar el botón del informe PDF
 
-El botón del informe detallado debe registrar la intención de compra antes de redirigir al checkout.
+El botón del resultado completo imprimible debe registrar la intención de compra antes de redirigir al checkout.
 
 ```html
 <button id="btn-informe-completo" type="button">
-  Ver análisis completo — 4.99 USD
+  Preparar resultado completo imprimible — 1 USD
 </button>
 ```
 
@@ -192,8 +192,8 @@ const reportButton = document.querySelector("#btn-informe-completo");
 reportButton?.addEventListener("click", () => {
   quizAnalytics.track("paid_report_checkout_click", {
     test_slug: "autismo-adultos",
-    report_type: "detailed_pdf",
-    price_usd: 4.99,
+    report_type: "resultado_completo_imprimible",
+    price_usd: 1,
     currency: "USD"
   });
 
@@ -235,7 +235,7 @@ El enlace debe:
 - Mantener la navegación de regreso a la página principal.
 - Mostrar si el test es para adultos, niños o adolescentes.
 - Indicar que el resultado general es gratuito.
-- Explicar que el PDF detallado tiene un costo de 4.99 USD.
+- Explicar que el resultado completo imprimible tiene un costo de 1 USD.
 
 No agregues enlaces rotos o tarjetas que todavía no tengan un cuestionario funcional.
 
@@ -354,7 +354,7 @@ test_type:
 Ruta HTML:
 Ruta JavaScript:
 Número de preguntas:
-Precio del informe PDF: 4.99 USD
+Precio del resultado completo imprimible: 1 USD
 Página de resultado:
 Ruta de checkout:
 Descripción SEO:

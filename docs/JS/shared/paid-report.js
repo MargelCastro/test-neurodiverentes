@@ -19,7 +19,7 @@
       audience,
       report_type: "informe_completo_pdf",
       currency: "USD",
-      value: 4.99,
+      value: 1,
       payment_provider: "paypal"
     };
 
@@ -28,7 +28,7 @@
       window.pushAnalyticsEvent?.("begin_checkout", analyticsContext);
       openPayment();
       confirmationButton?.classList.remove("hidden");
-      if (statusElement) statusElement.textContent = "Cuando termines el pago de $4.99, vuelve a esta pestaña y pulsa “Ya completé el pago”.";
+      if (statusElement) statusElement.textContent = "Cuando termines el pago de $1, vuelve a esta pestaña y pulsa “Ya completé el pago”.";
     });
     confirmationButton?.addEventListener("click", () => {
       pdfButton?.classList.remove("hidden");

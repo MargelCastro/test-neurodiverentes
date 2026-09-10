@@ -607,16 +607,16 @@ function showResult({ persist = true } = {}) {
     </div>
     <div class="mt-6 rounded-3xl border border-amber-300/50 bg-amber-950/30 p-5">
       <span class="sr-only">Puntajes por área disponibles dentro del informe completo.</span>
-      <p class="text-sm uppercase tracking-[0.2em] text-amber-200">Informe completo en PDF · $4.99</p>
-      <h3 class="mt-2 text-xl font-bold text-white">Lleva una síntesis clara de este resultado a la próxima conversación sobre tu hijo o hija</h3>
-      <p class="mt-2 text-sm leading-relaxed text-slate-200">El informe reúne el nombre del menor, edad, datos del formulario, detalle de cada área, lectura orientativa y preguntas útiles para conversar con familia, escuela y profesionales.</p>
+      <p class="text-sm uppercase tracking-[0.2em] text-amber-200">Resultado completo imprimible · $1</p>
+      <h3 class="mt-2 text-xl font-bold text-white">Lleva el resultado completo de tu hijo o hija a la conversación con un profesional de la salud</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-200">El resultado completo imprimible reúne el nombre del menor, edad, datos del formulario, detalle de cada área, lectura orientativa y preguntas útiles para llevar a la conversación con un médico u otro profesional de la salud.</p>
       <p class="mt-3 text-xs leading-relaxed text-amber-100/80">Compra opcional. No es un diagnóstico y no sustituye una evaluación profesional.</p>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <button id="payReportBtn" type="button" class="touch-target rounded-2xl bg-amber-400 px-4 py-4 text-base font-bold text-slate-950 transition hover:bg-amber-300">Pagar y desbloquear informe · $4.99</button>
+        <button id="payReportBtn" type="button" class="touch-target rounded-2xl bg-amber-400 px-4 py-4 text-base font-bold text-slate-950 transition hover:bg-amber-300">Pagar $1 y preparar resultado imprimible</button>
         <button id="confirmPaymentBtn" type="button" class="touch-target hidden rounded-2xl bg-emerald-600 px-4 py-4 text-base font-bold text-white">Ya completé el pago</button>
       </div>
       <button id="pdfReportBtn" type="button" class="touch-target mt-3 hidden w-full rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">Preparar informe para guardar como PDF</button>
-      <p id="paymentStatus" class="mt-3 text-xs leading-relaxed text-slate-400" aria-live="polite">El pago se procesa en PayPal. Después vuelve a esta pestaña para preparar tu PDF.</p>
+      <p id="paymentStatus" class="mt-3 text-xs leading-relaxed text-slate-400" aria-live="polite">El pago de $1 se procesa en PayPal. Después vuelve a esta pestaña para preparar tu resultado imprimible.</p>
     </div>
     <div class="mt-6 rounded-2xl bg-slate-800 p-4 text-sm leading-relaxed text-slate-300"><p class="font-semibold text-white">Aviso importante</p><p class="mt-2">Este resultado es orientativo y no constituye un diagnóstico médico o psicológico. El informe se genera localmente en este dispositivo y debe revisarse con un profesional cualificado.</p></div>
     <div class="mt-6 grid gap-3 sm:grid-cols-3"><button id="reviewBtn" type="button" class="touch-target rounded-2xl bg-slate-800 px-4 py-4 text-base font-semibold text-white">Revisar respuestas</button><button id="restartBtn" type="button" class="touch-target rounded-2xl bg-white px-4 py-4 text-base font-bold text-slate-950">Repetir test</button><a href="${DIRECTORY_URL}" class="touch-target flex items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 px-4 py-4 text-center text-base font-semibold text-white">Volver a Evaluaciones</a></div>
